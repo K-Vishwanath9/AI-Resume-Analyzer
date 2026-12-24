@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Resume Analyzer</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#0f172a;
+    color:white;
+}
+
+.container{
+    width:80%;
+    max-width:900px;
+    margin:40px auto;
+    background:#1e293b;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(0,0,0,0.5);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.score-box{
+    background:linear-gradient(135deg,#2563eb,#06b6d4);
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+}
+
+.score-box h2{
+    margin:0;
+}
+
+.score{
+    font-size:60px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.rating{
+    text-align:center;
+    margin-top:20px;
+    font-size:30px;
+}
+
+.section-title{
+    margin-top:30px;
+    font-size:28px;
+}
+
+.skill{
+    display:inline-block;
+    background:#2563eb;
+    padding:10px 20px;
+    border-radius:30px;
+    margin:8px;
+    font-size:18px;
+}
+
+.missing{
+    background:#dc2626;
+}
+
+.card{
+    background:#334155;
+    padding:20px;
+    border-radius:15px;
+    margin-top:15px;
+}
+
+.btn{
+    display:block;
+    width:250px;
+    margin:30px auto;
+    text-align:center;
+    padding:15px;
+    background:linear-gradient(135deg,#2563eb,#06b6d4);
+    color:white;
+    text-decoration:none;
+    border-radius:12px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🤖 AI Resume Analyzer</h1>
+
+<div class="score-box">
+<h2>ATS Resume Score</h2>
+<div class="score">{{score}}/100</div>
+</div>
+
+<div class="rating">
+{{rating}}
+</div>
+
+<h2 class="section-title">🚀 Skills Found</h2>
+
+<div class="card">
+
+{% for skill in matched_skills %}
+<span class="skill">{{skill}}</span>
+{% endfor %}
+
+</div>
+
+<h2 class="section-title">❌ Missing Skills</h2>
+
+<div class="card">
+
+{% for skill in missing_skills %}
+<span class="skill missing">{{skill}}</span>
+{% endfor %}
+
+</div>
+
+<h2 class="section-title">📋 Recommendations</h2>
+
+<div class="card">
+
+<ul>
+
+{% for rec in recommendations %}
+<li>{{rec}}</li>
+{% endfor %}
+
+</ul>
+
+</div>
+
+<a href="/" class="btn">
+Analyze Another Resume
+</a>
+
+</div>
+
+</body>
+</html>
